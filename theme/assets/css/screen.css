@@ -605,6 +605,7 @@ button { font: inherit; cursor: pointer; }
 /* — Karrier (page-karrier.hbs) — design/2026-12-karrier/ — */
 .page-karrier .jobs-open { padding-top: 72px; }
 .page-karrier .career-head .page-head-copy { max-width:880px }
+@media (min-width: 701px) { .page-karrier .page-head-mark { top: 0; } } /* design: the mark sits lower on Karrier (phone keeps the theme's -40px) */
 .page-karrier .head-facts { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px }
 .page-karrier .head-fact { display:inline-flex; gap:6px; align-items:center; border:1.5px solid rgba(255,252,247,.28); border-radius:999px; padding:8px 16px; font:500 15px var(--font-body); color:var(--color-on-dark-2) }
 .page-karrier .head-fact b { color:#fff; font-weight:700 }
