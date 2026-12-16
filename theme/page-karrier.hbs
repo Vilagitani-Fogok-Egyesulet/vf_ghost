@@ -1,0 +1,225 @@
+{{!< default}}
+{{!-- Karrier – slug: karrier. Design: design/2026-12-karrier/ (Claude Design canvas „Világítani Fogok – weboldal”, Karrier + Karrier – telefon).
+      Ghost page „karrier”: title = h1 (*…* sárga kiemelés), excerpt = bevezető a cím alatt, meta = megosztás.
+      A nyitott pozíciók (kártyák + részletek) itt, a sablonban vannak: új vagy lejárt állásnál ezt a fájlt kell módosítani
+      (a kártya href-je = a részletes szakasz id-je). --}}
+{{#post}}
+<div class="on-dark">
+    {{> "header"}}
+    <section class="page-head career-head" id="main">
+        <div class="page-head-copy">
+            <span class="kicker kicker-yellow">Karrier</span>
+            <h1 class="h1-64">{{title}}</h1>{{> "hl"}}
+            {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+            <div class="head-facts">
+                <span class="head-fact"><b>2</b> nyitott pozíció</span>
+                <span class="head-fact">Jelentkezési határidő: <b>2027. január 17.</b></span>
+                <span class="head-fact">Jelentkezés: <b>info@vilagitanifogok.hu</b></span>
+            </div>
+        </div>
+        <img class="page-head-mark" src="{{asset "images/vf/logo-mark-hero.svg"}}" alt="">
+    </section>
+</div>
+
+<section class="section jobs-open" aria-labelledby="open-title">
+    <div class="section-head">
+        <div class="stack-8">
+            <span class="kicker">Nyitott pozíciók</span>
+            <h2 id="open-title">Kit keresünk most?</h2>
+        </div>
+    </div>
+    <div class="jobs-overview">
+        <a class="job-card job-card-mint" href="#iskolapszichologus">
+            <span class="tag" style="--tag-color: #0B5C51">Iskola · Megbízás</span>
+            <span class="job-card-title">Iskolapszichológus</span>
+            <span class="job-card-text">Gyerekek, szülők és pedagógusok támogatása a Kerecsendi Magyary Károly Általános Iskolában.</span>
+            <span class="pills">
+                <span class="pill">Megbízási vagy vállalkozói</span>
+                <span class="pill">Havi max. 42 óra</span>
+                <span class="pill">Bruttó 10 000 Ft/óra</span>
+                <span class="pill">Kerecsend</span>
+            </span>
+            <span class="job-card-foot">
+                <span class="deadline">Határidő: <b>2027. január 17.</b></span>
+                <span class="link-arrow">Részletek →</span>
+            </span>
+        </a>
+        <a class="job-card" href="#munkaeropiaci-mentor">
+            <span class="tag" style="--tag-color: #7A5000">Felnőttek · Alkalmazott</span>
+            <span class="job-card-title">Munkaerőpiaci mentor</span>
+            <span class="job-card-text">Álláskeresők kísérése a felkészüléstől a munkába állásig és a munkahely megtartásáig.</span>
+            <span class="pills">
+                <span class="pill">Alkalmazotti jogviszony</span>
+                <span class="pill">Napi 6 óra</span>
+                <span class="pill">1 év, határozott idő</span>
+                <span class="pill">Kerecsend</span>
+            </span>
+            <span class="job-card-foot">
+                <span class="deadline">Határidő: <b>2027. január 17.</b></span>
+                <span class="link-arrow">Részletek →</span>
+            </span>
+        </a>
+    </div>
+</section>
+
+<section class="section job" id="iskolapszichologus" aria-labelledby="job1-title">
+    <div class="job-head">
+        <span class="kicker">Iskolapszichológus · Megbízás</span>
+        <h2 id="job1-title">Iskolapszichológust keresünk</h2>
+        <p class="lead">A kerecsendi Világítani Fogok Egyesület csapatába iskolapszichológust keresünk a „Helyi humán fejlesztések Kerecsenden” című projekt keretében, megbízási vagy vállalkozói jogviszonyban.</p>
+    </div>
+    <div class="job-grid">
+        <div class="job-body">
+            <div class="job-block">
+                <h3>Feladatok</h3>
+                <ul class="ticks dot-teal">
+                    <li>Gyermekek megfigyelése tanórákon, előre egyeztetett rend szerint.</li>
+                    <li>A gyermekek személyiségfejlődését, konfliktuskezelését és együttműködését támogató csoportfoglalkozások tartása.</li>
+                    <li>Az alkalmazkodási nehézségek csökkentését célzó foglalkozások vezetése.</li>
+                    <li>Egyéni konzultációk tartása gyermekek, szülők és pedagógusok számára.</li>
+                </ul>
+            </div>
+            <div class="job-block">
+                <h3>Elvárások</h3>
+                <ul class="ticks">
+                    <li>Releváns felsőfokú végzettség.</li>
+                    <li>Gyermekekkel, szülőkkel és pedagógusokkal végzett fejlesztő, tanácsadó vagy konzultációs munkában szerzett szakmai tapasztalat.</li>
+                    <li>A gyermekvédelmi és adatvédelmi (GDPR) szabályok ismerete és betartása.</li>
+                    <li>Önálló, felelősségteljes munkavégzés.</li>
+                </ul>
+            </div>
+            <div class="job-block">
+                <h3>Amit kínálunk</h3>
+                <ul class="ticks dot-ochre">
+                    <li>Megbízási vagy vállalkozói jogviszony keretében végezhető szakmai feladatellátás.</li>
+                    <li>Határozott időtartamú megbízás.</li>
+                    <li>Tervezetten <b>havi legfeljebb 42 óra</b>, amelyből 40 óra szakmai tevékenységre, 2 óra pedig felkészülésre és adminisztrációra fordítható.</li>
+                    <li><b>Bruttó 10 000 Ft/óra</b> díjazás.</li>
+                    <li>Önálló szakmai munkavégzés.</li>
+                </ul>
+                <p class="note">A díjazás a teljesítésigazolással igazolt, elvégzett tevékenység alapján, utólag kerül kifizetésre. A közterhek és adózási kötelezettségek a választott jogviszonytól és a jelentkező adózási státuszától függően alakulnak.</p>
+            </div>
+            <div class="job-block">
+                <h3>Jelentkezés</h3>
+                <p class="body-text">A jelentkezéshez az alábbi dokumentumokat kérjük benyújtani:</p>
+                <ol class="docs">
+                    <li>Szakmai önéletrajz.</li>
+                    <li>A végzettséget igazoló okiratok másolata.</li>
+                    <li>Nyilatkozat arról, hogy a jelentkező megbízási vagy vállalkozói jogviszonyban kívánja ellátni a feladatot, valamint rendelkezik-e a tevékenységhez szükséges adószámmal, illetve vállalkozói státusszal.</li>
+                </ol>
+                <p class="body-text">A jelentkezéseket az <a href="mailto:info@vilagitanifogok.hu?subject=Jelentkez%C3%A9s%20%E2%80%93%20iskolapszichol%C3%B3gus">info@vilagitanifogok.hu</a> címre várjuk <b>2027. január 17-ig</b>.</p>
+                <p class="note">A beküldött adatok kezeléséről az <a href="/adatvedelem/">adatvédelmi tájékoztatónkban</a> olvashatsz.</p>
+            </div>
+        </div>
+        <aside class="job-aside" aria-label="Iskolapszichológus – röviden">
+            <span class="aside-title">Röviden</span>
+            <dl class="facts">
+                <div><dt>Jogviszony</dt><dd>Megbízási vagy vállalkozói</dd></div>
+                <div><dt>Helyszín</dt><dd>Kerecsendi Magyary Károly Általános Iskola, Kerecsend</dd></div>
+                <div><dt>Óraszám</dt><dd>Havonta legfeljebb 42 óra</dd></div>
+                <div><dt>Díjazás</dt><dd>Bruttó 10 000 Ft/óra</dd></div>
+                <div><dt>Időtartam</dt><dd>Határozott</dd></div>
+                <div><dt>Határidő</dt><dd>2027. január 17.</dd></div>
+            </dl>
+            <a class="btn btn-primary btn-lg btn-block" href="mailto:info@vilagitanifogok.hu?subject=Jelentkez%C3%A9s%20%E2%80%93%20iskolapszichol%C3%B3gus">Jelentkezem e-mailben</a>
+            <span class="mail">vagy írj: <a href="mailto:info@vilagitanifogok.hu">info@vilagitanifogok.hu</a></span>
+            <div class="project-box">
+                <span><b>Helyi humán fejlesztések Kerecsenden</b><br>TOP_PLUSZ-3.1.3-23-HE1-2024-00014</span>
+                <span><b>Konzorcium:</b> Kerecsend Község Önkormányzata (konzorciumvezető), Világítani Fogok Egyesület, Agria Térségfejlesztési Nonprofit Kft.</span>
+                <img src="{{asset "images/vf/partners/szechenyi-terv-plusz.webp"}}" alt="Széchenyi Terv Plusz – Magyarország Kormánya – Az Európai Unió társfinanszírozásával" width="300" height="90">
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="section job" id="munkaeropiaci-mentor" aria-labelledby="job2-title">
+    <div class="job-head">
+        <span class="kicker kicker-ochre">Munkaerőpiaci mentor · Alkalmazott</span>
+        <h2 id="job2-title">Munkaerőpiaci mentort keresünk</h2>
+        <p class="lead">A kerecsendi Világítani Fogok Egyesület csapatába munkaerőpiaci mentort keresünk napi 6 órás alkalmazotti jogviszonyba.</p>
+    </div>
+    <div class="job-grid">
+        <div class="job-body">
+            <div class="job-block">
+                <h3>Feladatok</h3>
+                <ul class="ticks dot-teal">
+                    <li>Egyéni helyzetfelmérés és fejlesztési terv készítése.</li>
+                    <li>Álláskeresők felkészítése a munkába állásra.</li>
+                    <li>Segítségnyújtás képzések és munkalehetőségek kiválasztásában.</li>
+                    <li>Ügyintézés és hivatalos dokumentáció támogatása.</li>
+                    <li>Folyamatos motivációs és mentális támogatás nyújtása.</li>
+                    <li>A munkába állást követő beilleszkedés és munkahelymegtartás segítése.</li>
+                    <li>Kapcsolattartás a munkáltatókkal és az együttműködő partnerekkel.</li>
+                </ul>
+            </div>
+            <div class="job-block">
+                <h3>Elvárások</h3>
+                <ul class="ticks">
+                    <li>Felsőfokú végzettség.</li>
+                    <li>A Microsoft Office programok magabiztos használata.</li>
+                    <li>Emberközpontú szemlélet és empatikus hozzáállás.</li>
+                    <li>Kiváló szóbeli és írásbeli kommunikációs készség.</li>
+                    <li>Precíz, pontos munkavégzés.</li>
+                    <li>Proaktív hozzáállás és nyitottság az új ismeretekre.</li>
+                </ul>
+            </div>
+            <div class="job-block">
+                <h3>Amit kínálunk</h3>
+                <ul class="ticks dot-ochre">
+                    <li><b>Napi 6 órás</b> alkalmazotti jogviszony.</li>
+                    <li><b>1 évre szóló</b>, határozott idejű munkaviszony.</li>
+                    <li>Erősödő, innovatív szervezeti kultúra.</li>
+                    <li>Szakmai fejlődési lehetőség.</li>
+                </ul>
+            </div>
+            <div class="job-block">
+                <h3>Jelentkezés</h3>
+                <p class="body-text">A jelentkezéshez szakmai önéletrajz benyújtását kérjük. A jelentkezéseket az <a href="mailto:info@vilagitanifogok.hu?subject=Jelentkez%C3%A9s%20%E2%80%93%20munkaer%C5%91piaci%20mentor">info@vilagitanifogok.hu</a> címre várjuk <b>2027. január 17-ig</b>.</p>
+                <p class="note">A beküldött adatok kezeléséről az <a href="/adatvedelem/">adatvédelmi tájékoztatónkban</a> olvashatsz.</p>
+            </div>
+        </div>
+        <aside class="job-aside" aria-label="Munkaerőpiaci mentor – röviden">
+            <span class="aside-title">Röviden</span>
+            <dl class="facts">
+                <div><dt>Jogviszony</dt><dd>Alkalmazotti, napi 6 óra</dd></div>
+                <div><dt>Időtartam</dt><dd>1 év, határozott idő</dd></div>
+                <div><dt>Helyszín</dt><dd>Kerecsend</dd></div>
+                <div><dt>Határidő</dt><dd>2027. január 17.</dd></div>
+            </dl>
+            <a class="btn btn-primary btn-lg btn-block" href="mailto:info@vilagitanifogok.hu?subject=Jelentkez%C3%A9s%20%E2%80%93%20munkaer%C5%91piaci%20mentor">Jelentkezem e-mailben</a>
+            <span class="mail">vagy írj: <a href="mailto:info@vilagitanifogok.hu">info@vilagitanifogok.hu</a></span>
+        </aside>
+    </div>
+</section>
+
+<section class="section team" aria-labelledby="team-title">
+    <div class="section-head">
+        <div class="stack-8">
+            <span class="kicker">Rólunk</span>
+            <h2 id="team-title">Akikkel együtt dolgozol</h2>
+        </div>
+        <a class="link-arrow" href="/rolunk/">Rólunk és a csapatról →</a>
+    </div>
+    <div class="grid-3">
+        <div class="tile tile-mint">
+            <span class="tile-title">Szakmai csapat</span>
+            <p class="tile-text-mint">7 állandó munkatárs, 7 óradíjas szakember és 3 közfoglalkoztatott dolgozik a programjainkban – mellettük önkéntesek segítik a munkát.</p>
+        </div>
+        <div class="tile tile-butter">
+            <span class="tile-title">Értékeink</span>
+            <span class="value-list">
+                <span class="pill">Átláthatóság</span>
+                <span class="pill">Rugalmasság</span>
+                <span class="pill">Tisztelet</span>
+                <span class="pill">Sokszínűség</span>
+                <span class="pill">Empátia</span>
+                <span class="pill">Felelősség</span>
+            </span>
+        </div>
+        <div class="tile tile-blush">
+            <span class="tile-title">Helyben, Kerecsenden</span>
+            <p>A családok, a gyerekek és helyi partnereink mellett dolgozunk, hogy a faluban érezhetően kisebbek legyenek a szociális különbségek.</p>
+        </div>
+    </div>
+</section>
+{{/post}}

@@ -83,7 +83,7 @@ If the newsletter box is ticked on /tamogatas/, the visitor is also signed up as
 | Hero lead text | Settings → General → Description |
 | Main menu / footer "Oldalak" | Settings → Navigation (primary / secondary) |
 | Napló | Posts. Primary tag = coloured label (tag colour = label colour). One **featured** post becomes the large card. |
-| Rólunk, Támogatás, Köszönjük, Galéria, Kapcsolat, Átláthatóság, Adatvédelem | Pages (slug decides the template: `rolunk`, `tamogatas`, `koszonjuk`, otherwise generic) |
+| Rólunk, Támogatás, Köszönjük, Karrier, Galéria, Kapcsolat, Átláthatóság, Adatvédelem | Pages (slug decides the template: `rolunk`, `tamogatas`, `koszonjuk`, `karrier`, otherwise generic). Karrier: only title + excerpt show; the positions are in `page-karrier.hbs` |
 
 **Content blocks.** Sections with repeating or structured content live in pages tagged with the internal tag `#blokk`, which are hidden from search engines. Edit them like any page. They appear in order of publish date.
 

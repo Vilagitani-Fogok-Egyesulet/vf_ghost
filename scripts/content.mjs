@@ -12,7 +12,7 @@
 //     GHOST_URL=https://vilagitanifogok.hu GHOST_ADMIN_API_KEY=<id:secret> node scripts/content.mjs
 //   Local: node scripts/content.mjs   (logs in with the seed's owner account from .env)
 //   One page only, overwriting hand edits:  node scripts/content.mjs --only=atlathatosag --force
-//   Steps: tevekenysegunk video kapcsolat atlathatosag adatvedelem top-plusz galeria rolunk ertekek futas rendszeres kozlemeny samples notice
+//   Steps: tevekenysegunk video kapcsolat atlathatosag adatvedelem top-plusz galeria rolunk ertekek futas rendszeres karrier kozlemeny samples notice
 
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -532,6 +532,33 @@ async function rendszeres() {
     }
 }
 
+// --- Karrier (VF-093) ------------------------------------------------------------------------------
+// Page `karrier` (page-karrier.hbs): title = h1 (*…* highlighted), excerpt = lead. The open positions are in the template.
+// Also adds "Karrier" to the header menu (before Kapcsolat) and the footer menu (before Átláthatóság) if it isn't there yet.
+async function karrier() {
+    await upsert('pages', 'karrier', async () => ({
+        title: 'Dolgozz velünk, *világíts velünk!*',
+        meta_title: 'Karrier – dolgozz velünk Kerecsenden',
+        meta_description: 'Nyitott pozíciók a Világítani Fogok Egyesületnél: iskolapszichológus és munkaerőpiaci mentor Kerecsenden. Jelentkezési határidő: 2027. január 17.',
+        custom_excerpt: 'Kerecsenden a nehéz sorsú családok, különösen a gyerekek életesélyeiért dolgozunk. Olyan kollégákat keresünk, akik ebben a társaink lennének.',
+        html: P('Ezt a szöveget a honlap nem jeleníti meg: a Karrier oldalon a cím (csillagok közt = sárga kiemelés) és a kivonat (bevezető) látszik. A nyitott pozíciók a téma sablonjában vannak (theme/page-karrier.hbs).')
+    }));
+
+    const { settings } = await api('GET', '/settings/');
+    const next = [];
+    for (const [key, before] of [['navigation', '/kapcsolat/'], ['secondary_navigation', '/atlathatosag/']]) {
+        const items = JSON.parse(settings.find((s) => s.key === key)?.value || '[]');
+        if (items.some((i) => /\/karrier\/?$/.test(i.url))) { log(`${key}: Karrier already in the menu`); continue; }
+        const at = items.findIndex((i) => i.url.endsWith(before));
+        items.splice(at < 0 ? items.length : at, 0, { label: 'Karrier', url: '/karrier/' });
+        next.push({ key, value: JSON.stringify(items) });
+    }
+    if (!next.length) return;
+    if (DRY) return log(write(`add Karrier to ${next.map((n) => n.key).join(' + ')}`));
+    await api('PUT', '/settings/', { settings: next });
+    log(`Karrier added to ${next.map((n) => n.key).join(' + ')}`);
+}
+
 // --- Közlemény post (VF-036) -------------------------------------------------------------------
 const KOZLEMENY_SLUG = 'vilagithatunk-a-megmaradasunkert-kuzdunk';
 
@@ -625,6 +652,7 @@ try {
     await run('ertekek', ertekek);
     await run('futas', futas);
     await run('rendszeres', rendszeres);
+    await run('karrier', karrier);
     console.log('Napló');
     await run('kozlemeny', kozlemeny);
     await run('samples', draftSamples);

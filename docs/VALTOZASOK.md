@@ -2,6 +2,12 @@
 
 Rövid, nem technikai összefoglaló az egyes frissítésekről, a staging oldalt átnézőknek. Részletek: [TRACKER.md](TRACKER.md).
 
+## 2026. december 16. – staging
+
+- **Új oldal: Karrier** (https://staging.vilagitanifogok.hu/karrier/): két nyitott pozíció, iskolapszichológus és munkaerőpiaci mentor, jelentkezési határidő 2027. január 17. Felül összefoglaló kártyák, alattuk a részletes leírások „Röviden” dobozzal és „Jelentkezem e-mailben” gombbal, a végén „Akikkel együtt dolgozol”.
+- **Menü:** a Karrier bekerült a fejléc menüjébe (a Kapcsolat elé) és a lábléc „Oldalak” oszlopába.
+- A cím és a bevezető a Ghostban szerkeszthető (Pages → Karrier); a pozíciók szövege a sablonban van, azt fejlesztő módosítja.
+
 ## 2026. október 6. – este
 
 - **Futás oldal:** az adománydoboz alapból a **Havi** (rendszeres) támogatást mutatja; az Egyszeri egy kattintással választható.
