@@ -544,6 +544,8 @@ async function karrier() {
         html: P('Ezt a szöveget a honlap nem jeleníti meg: a Karrier oldalon a cím (csillagok közt = sárga kiemelés) és a kivonat (bevezető) látszik. A nyitott pozíciók a téma sablonjában vannak (theme/page-karrier.hbs).')
     }));
 
+    // Integration keys may not write site settings (403): then it prints what to add by hand (or run it with a staff access token).
+    const manual = () => log('set by hand: Settings → Navigation → Primary: „Karrier” /karrier/ before Kapcsolat; Secondary: „Karrier” /karrier/ before Átláthatóság');
     const { settings } = await api('GET', '/settings/');
     const next = [];
     for (const [key, before] of [['navigation', '/kapcsolat/'], ['secondary_navigation', '/atlathatosag/']]) {
@@ -555,8 +557,13 @@ async function karrier() {
     }
     if (!next.length) return;
     if (DRY) return log(write(`add Karrier to ${next.map((n) => n.key).join(' + ')}`));
-    await api('PUT', '/settings/', { settings: next });
-    log(`Karrier added to ${next.map((n) => n.key).join(' + ')}`);
+    try {
+        await api('PUT', '/settings/', { settings: next });
+        log(`Karrier added to ${next.map((n) => n.key).join(' + ')}`);
+    } catch (e) {
+        if (e.status === 403 || e.status === 401) return manual();
+        throw e;
+    }
 }
 
 // --- Közlemény post (VF-036) -------------------------------------------------------------------
