@@ -1,7 +1,10 @@
 #!/usr/bin/env sh
 # Fills STAGING with a copy of production (made by scripts/backup.sh), then removes what must not live on a
-# test site: all members and their e-mail/payment history (real people's data), newsletter sending
-# (Mailgun keys), Ghost's own Stripe keys. donate_api_url is pointed at staging; the site becomes private.
+# test site: all members and their e-mail/payment history (real people's data), production's Mailgun keys,
+# Ghost's own Stripe keys. donate_api_url is pointed at staging; the site becomes private.
+# Newsletters: if .env has MAILGUN_API_KEY (a staging sending key), Ghost gets that key instead, and every
+# newsletter's sender becomes "Világítani Fogok (staging)" with replies to the support address. Members are
+# wiped, so a newsletter only reaches the test members added on staging afterwards.
 #
 # Run on the STAGING server, in the repo folder:
 #     scripts/restore-staging.sh vf-<date>-db.sql.gz vf-<date>-content.tar.gz
@@ -11,6 +14,10 @@ set -eu
 DB_DUMP="${1:?usage: restore-staging.sh <db.sql.gz> <content.tar.gz>}"
 CONTENT="${2:?usage: restore-staging.sh <db.sql.gz> <content.tar.gz>}"
 DC="${DC:-docker compose}"   # staging = dev compose + docker-compose.override.yml; override only for testing
+envval() { sed -n "s/^$1=//p" .env | tail -1 | tr -d '"'; }
+MAILGUN_API_KEY="${MAILGUN_API_KEY:-$(envval MAILGUN_API_KEY)}"
+MAILGUN_DOMAIN="${MAILGUN_DOMAIN:-$(envval MAILGUN_DOMAIN)}"; MAILGUN_DOMAIN="${MAILGUN_DOMAIN:-mg.vilagitanifogok.hu}"
+MAILGUN_BASE_URL="${MAILGUN_BASE_URL:-$(envval MAILGUN_BASE_URL)}"; MAILGUN_BASE_URL="${MAILGUN_BASE_URL:-https://api.eu.mailgun.net/v3}"
 
 GHOST_URL="${GHOST_URL:-$(sed -n 's/^GHOST_URL=//p' .env | tail -1 | tr -d '"' | sed 's:/*$::')}"
 case "$GHOST_URL" in
@@ -59,6 +66,18 @@ UPDATE settings SET value = NULL WHERE `key` IN ('mailgun_api_key', 'mailgun_dom
     'stripe_secret_key', 'stripe_publishable_key', 'stripe_connect_secret_key', 'stripe_connect_publishable_key',
     'stripe_connect_account_id', 'stripe_connect_display_name', 'stripe_connect_livemode');
 SQL
+
+if [ -n "$MAILGUN_API_KEY" ]; then
+    echo "→ newsletters via the staging Mailgun key ($MAILGUN_DOMAIN)"
+    sql <<SQL
+UPDATE settings SET value = '$MAILGUN_API_KEY'  WHERE \`key\` = 'mailgun_api_key';
+UPDATE settings SET value = '$MAILGUN_DOMAIN'   WHERE \`key\` = 'mailgun_domain';
+UPDATE settings SET value = '$MAILGUN_BASE_URL' WHERE \`key\` = 'mailgun_base_url';
+UPDATE newsletters SET sender_name = 'Világítani Fogok (staging)', sender_reply_to = 'support';
+SQL
+else
+    echo "→ no MAILGUN_API_KEY in .env: newsletters can't be sent from staging (password/login mails still work)"
+fi
 
 PASS="$(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c 12)"
 sql <<SQL

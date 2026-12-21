@@ -133,7 +133,8 @@ Setup per environment (once):
 
 ### Newsletter / members
 - Ticking "Feliratkozom" on /tamogatas/ signs the visitor up as a free Ghost member. Ghost emails a magic link through Mailgun SMTP. The signup can't block the payment.
-- Newsletters are sent from Ghost Admin and go out through the Mailgun **API**.
+- Newsletters are sent from Ghost Admin and go out through the Mailgun **API** (login/password mails go through SMTP).
+- Staging sends newsletters too, with its own Mailgun sending key (`MAILGUN_API_KEY` in the staging `.env`; `scripts/restore-staging.sh` puts it back after every copy from prod). Sender there: "Világítani Fogok (staging)". Staging has no real members, only test members added by hand.
 
 ### Live run map (Futás relay)
 The relay's "baton" is a phone running **Traccar Client** (free, iOS/Android). It sends its position every 30 s to `POST /api/donate/track/futas` → `donate-api/track.js`, which matches it to the planned route (`donate-api/routes/futas.gpx`) to get the km done and saves the positions to the `track` volume. The `#elo` section on `/futas/` polls `GET /api/donate/track/futas` every 30 s and draws the route, the part already run and the phone's last position (Leaflet from `theme/assets/vendor/`, OpenStreetMap tiles, loaded only when the visitor scrolls to the map). The section stays hidden if the API doesn't answer; during the run a "Élőben: x km" chip appears in the hero.
