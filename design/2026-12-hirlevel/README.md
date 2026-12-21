@@ -23,3 +23,5 @@ design = dict(header_image=url, show_header_icon=False, show_header_title=False,
     image_corners="rounded", show_feature_image=True, show_badge=False, show_comment_cta=False, show_latest_posts=False,
     footer_content=footer)
 ```
+
+Site setting **accent_color = `#D2401F`** (Settings → Design → Brand → Accent colour). Button cards in posts and Ghost Portal use it, not the newsletter button colour; Ghost's default was pink `#FF1A75`. Integration API keys can't change site settings: set it in Ghost Admin.

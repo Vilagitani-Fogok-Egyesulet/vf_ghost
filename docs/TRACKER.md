@@ -16,7 +16,7 @@ Shared to-do list for the site. Project overview: [PROJECT.md](PROJECT.md).
 - Ghost dashboard shows MRR 10 000 Ft, left over from staging tests: remove the test paid member / disconnect Stripe in Ghost. (Futás counter checked 2026-10-13: correct, the uncounted payments came from other pages) — Benedek
 
 ## In progress
-- [ ] VF-094  design · **Newsletter template** matching the site: header image (site header copy), cream background, teal titles, red pill buttons, footer with Támogatás/Napló/info@ — Benedek · 2026-12-21: applied on staging to all newsletters (`design/2026-12-hirlevel/`); staging can send newsletters (own Mailgun key). Open: review a test email, then apply the same settings to prod's newsletters
+- [ ] VF-094  design · **Newsletter template** matching the site: header image (site header copy), cream background, teal titles, red pill buttons, footer with Támogatás/Napló/info@ — Benedek · 2026-12-21: applied on staging to all newsletters (`design/2026-12-hirlevel/`); staging can send newsletters (own Mailgun key). Site accent colour set to #D2401F on staging (was Ghost's default pink #FF1A75; used by button cards and Portal). Open: review a test email, then apply the same settings + accent colour on prod
 **Live since 2026-10-06** on https://vilagitanifogok.hu (live Stripe key). Since 2026-10-28 production and staging both run on one Azure VM (PROJECT.md → The server).
 
 **Next round – sorted 2026-10-06** (B = Benedek's decision)
