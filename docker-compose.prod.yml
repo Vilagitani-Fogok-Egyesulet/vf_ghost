@@ -87,7 +87,7 @@ services:
     restart: "no"
 
   tinybird-sync:   # copies Ghost's Tinybird schema (datasources, pipes) into a shared volume
-    image: ghost:6-alpine
+    image: vf-ghost:6.73.0   # built by the ghost service (ghost/Dockerfile), so the schema matches the running Ghost
     entrypoint: []
     command: >
       sh -c "rm -rf /data/tinybird/* && cp -rf /var/lib/ghost/current/core/server/data/tinybird/* /data/tinybird/ && echo 'Tinybird files synced into shared volume.'"

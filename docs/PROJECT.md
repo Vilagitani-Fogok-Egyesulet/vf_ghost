@@ -28,7 +28,7 @@ It's built on **Ghost 6** with a custom theme. Editors change content in Ghost A
 
 | Piece | What it does | Where |
 |---|---|---|
-| **Ghost** | CMS: pages, posts, members, newsletters, admin UI | `ghost:6-alpine` image |
+| **Ghost** | CMS: pages, posts, members, newsletters, admin UI | `ghost/Dockerfile`: official `ghost:6.73.0-alpine` + our patches in `ghost/patches/` (see `ghost/README.md`) |
 | **Theme** | All HTML, CSS and JS of the public site | `theme/` |
 | **donate-api** | Small Node service, no dependencies. Turns {amount, frequency} into a Stripe Checkout Session URL; `GET /campaign/<slug>` sums a campaign's card donations from Stripe (cached 1 min); `POST /webhook` saves each donor as a Ghost member (`donors.js`); `/admin/` password-protected list of all card donations (`admin.js`) | `donate-api/` |
 | **MySQL** | Ghost's database: content, settings, members, staff accounts | Docker volume `db` |

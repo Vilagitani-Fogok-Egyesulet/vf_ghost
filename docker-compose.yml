@@ -23,7 +23,8 @@ services:
       retries: 30
 
   ghost:
-    image: ghost:6-alpine
+    build: ./ghost
+    image: vf-ghost:6.73.0
     restart: unless-stopped
     depends_on:
       db:
