@@ -85,6 +85,7 @@ Shared to-do list for the site. Project overview: [PROJECT.md](PROJECT.md).
 - [ ] VF-046  infra · Mailgun: confirm SPF/DKIM verified and newsletters don't land in spam (Gmail + Outlook test)
 
 ## Done
+- [x] 2026-12-22  VF-095  privacy · Donate box: newsletter checkbox **not pre-ticked** any more (was ticked since launch; a pre-ticked box isn't valid consent). Prod lists cleaned the same day (Beszámoló: only report consents; Karacsony2026: no report-only members, no auto-subscribe) — Benedek
 - [x] 2026-10-13  VF-084  bug · CTA band (Napló, tag pages, end of posts): "programja biztosítod" → "programját biztosítod". Sentence now fixed in the templates; changing `tier_1_impact` no longer changes it (`eef1d73`, first committed on the staging server as VF-082) — Benedek
 - [x] 2026-10-06  VF-052  infra · Stripe: Settings → Payment methods: cards, Apple Pay, Google Pay on; anything that can't do recurring HUF off · payment methods set in live mode
 - [x] 2026-10-06  VF-054  infra · Stripe: public business details (Settings → Business → Public details: name, support email, statement descriptor e.g. `VILAGITANIFOGOK`) · public details + statement descriptor set
